@@ -151,6 +151,67 @@ function rastrearConversao(nomeEvento, detalhes = {}) {
 })();
 
 /* ============================================================
+   REDES SOCIAIS em destaque (CONFIG.REDES)
+   [data-redes]: lista de botões grandes; [data-redes-icones]: só ícones
+============================================================ */
+const REDES = [
+  { chave: "instagram", nome: "Instagram", d: "M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.8A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1Zm6-8a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM21.1 8.2a5.4 5.4 0 0 0-1.5-3.8 5.4 5.4 0 0 0-3.8-1.5C14.3 2.8 9.7 2.8 8.2 2.9a5.4 5.4 0 0 0-3.8 1.5 5.4 5.4 0 0 0-1.5 3.8c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.4 5.4 0 0 0 3.8 1.5c1.5.1 6.1.1 7.6 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6Zm-2 9.2a3.1 3.1 0 0 1-1.8 1.8c-1.2.5-4.1.4-5.3.4s-4.2.1-5.3-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.4s-.1-4.2.4-5.3a3.1 3.1 0 0 1 1.8-1.8c1.2-.5 4.1-.4 5.3-.4s4.2-.1 5.3.4a3.1 3.1 0 0 1 1.8 1.8c.5 1.2.4 4.1.4 5.3s.1 4.2-.4 5.4Z" },
+  { chave: "facebook", nome: "Facebook", d: "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z" },
+  { chave: "linkedin", nome: "LinkedIn", d: "M6.9 8.8H3.6V20h3.3V8.8ZM5.2 3.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.9c0-3-1.6-5.4-4.6-5.4a3.9 3.9 0 0 0-3.5 1.9V8.8H9.2V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.9 1.7 1.9 3V20h3.3l.6-6.1Z" },
+  { chave: "youtube", nome: "YouTube", d: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" },
+  { chave: "tiktok", nome: "TikTok", d: "M16.6 3h-3.1v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3Z" },
+];
+
+/** Mostra "@usuario" a partir do endereço, quando der. */
+function rotuloDaRede(url) {
+  try {
+    const caminho = new URL(url).pathname.split("/").filter(Boolean)[0] || "";
+    return caminho ? "@" + caminho.replace(/^@/, "") : "";
+  } catch {
+    return "";
+  }
+}
+
+(function inicializarRedes() {
+  const ativas = REDES.filter((r) => /^https:\/\//.test(String((CONFIG.REDES || {})[r.chave] || "")));
+  const icone = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+
+  document.querySelectorAll("[data-redes]").forEach((lista) => {
+    if (!ativas.length) {
+      const secao = lista.closest("section");
+      if (secao) secao.hidden = true;
+      return;
+    }
+    ativas.forEach((r) => {
+      const url = CONFIG.REDES[r.chave];
+      const a = criar("a", "lp-redes__botao lp-redes__botao--" + r.chave);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = icone(r.d);
+      const textos = criar("span", "lp-redes__textos");
+      textos.append(criar("strong", "", r.nome), criar("span", "", rotuloDaRede(url) || "Seguir"));
+      a.append(textos, criar("span", "lp-redes__seguir", "Seguir"));
+      a.addEventListener("click", () => rastrearConversao("clique_rede_social", { rede: r.chave }));
+      lista.appendChild(a);
+    });
+  });
+
+  document.querySelectorAll("[data-redes-icones]").forEach((lista) => {
+    ativas.forEach((r) => {
+      const a = criar("a", "lp-redes-icone");
+      a.href = CONFIG.REDES[r.chave];
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("aria-label", r.nome + " da Expo-Dental Brasil");
+      a.innerHTML = icone(r.d);
+      a.addEventListener("click", () => rastrearConversao("clique_rede_social", { rede: r.chave }));
+      lista.appendChild(a);
+    });
+  });
+})();
+
+/* ============================================================
    CONTAGEM REGRESSIVA até CONFIG.INICIO_DO_EVENTO
 ============================================================ */
 (function inicializarContagem() {

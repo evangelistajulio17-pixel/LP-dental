@@ -11,6 +11,15 @@ window.EXPO = {
   WHATSAPP: "553196304575",
   WHATSAPP_MENSAGEM: "Olá! Quero saber mais sobre a Expo-Dental Brasil 2027.",
 
+  // Redes sociais (endereço completo). Vazio: a rede não aparece na página.
+  REDES: {
+    instagram: "https://www.instagram.com/expodentalbrasil/",
+    facebook: "",
+    linkedin: "",
+    youtube: "",
+    tiktok: "",
+  },
+
   // ID do Google Tag Manager (ex.: "GTM-ABC1234"). O Pixel da Meta e o
   // Google Analytics são configurados DENTRO do GTM. Só carrega depois
   // que o visitante aceita os cookies (LGPD).
