@@ -12,7 +12,7 @@ window.EXPO = {
   WHATSAPP_MENSAGEM: "Olá! Quero saber mais sobre a Expo-Dental Brasil 2027.",
 
   // E-mail do comercial. Vazio: o e-mail não aparece na página.
-  EMAIL_COMERCIAL: "",
+  EMAIL_COMERCIAL: "contato@expohospitalbrasil.com.br",
 
   // Redes sociais (endereço completo). Vazio: a rede não aparece na página.
   REDES: {
