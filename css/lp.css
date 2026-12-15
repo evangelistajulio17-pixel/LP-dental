@@ -596,9 +596,10 @@
 /* ---------- Contato comercial + mapa ---------- */
 .lp-contato {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
   gap: clamp(28px, 5vw, 64px);
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
   padding: clamp(56px, 8vw, 96px) clamp(20px, 6vw, 80px);
   background: var(--branco);
   color: var(--texto);
@@ -606,7 +607,6 @@
 
 .lp-contato__info {
   max-width: 560px;
-  justify-self: end;
 }
 
 .lp-contato h2 {
@@ -693,7 +693,8 @@
 
 .lp-contato__mapa {
   position: relative;
-  min-height: 380px;
+  width: 100%;
+  height: 300px;
   border-radius: var(--raio-lg);
   overflow: hidden;
   box-shadow: var(--sombra-md);
@@ -711,9 +712,9 @@
 
 .lp-contato__rota {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  padding: 11px 18px;
+  left: 12px;
+  bottom: 12px;
+  padding: 9px 16px;
   border-radius: 999px;
   background: var(--cor-primaria);
   color: var(--branco);
@@ -829,7 +830,7 @@
   }
 
   .lp-contato__mapa {
-    min-height: 320px;
+    height: 240px;
   }
 
   .lp-redes {
