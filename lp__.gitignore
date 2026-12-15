@@ -1,0 +1,12 @@
+# Dependências (reinstaladas com "npm install")
+node_modules/
+
+# Variáveis de ambiente (chaves secretas) - NUNCA vão para o GitHub.
+# No Railway, ficam em Variables.
+.env
+.env.*
+!.env.example
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

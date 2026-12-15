@@ -1,0 +1,525 @@
+/* ============================================================
+   LANDING PAGE DE PRÉ-LANÇAMENTO - Expo-Dental Brasil 2027
+   Usa as cores e os formulários de css/base.css; aqui só o que é
+   próprio da LP (capa escura, contagem regressiva, cadastro).
+============================================================ */
+
+.lp {
+  background: var(--cor-primaria-escura);
+  color: var(--branco);
+  min-height: 100vh;
+}
+
+/* Link "pular para o cadastro": só aparece com o teclado */
+.pular-conteudo {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: var(--raio-sm);
+  background: var(--cor-destaque);
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pular-conteudo:focus {
+  top: 16px;
+}
+
+/* ---------- Topo ---------- */
+.lp-topo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px clamp(20px, 5vw, 56px);
+}
+
+.lp-topo__logo {
+  text-decoration: none;
+}
+
+.logo-texto--claro {
+  color: var(--branco);
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+}
+
+.lp-topo__insta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+.lp-topo__insta:hover,
+.lp-topo__insta:focus-visible {
+  color: var(--cor-destaque);
+}
+
+.lp-topo__insta svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Capa ---------- */
+.lp-capa {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 104px clamp(20px, 5vw, 56px) 64px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(155, 49, 80, 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(212, 181, 106, 0.16), transparent 70%),
+    linear-gradient(180deg, #2C0813 0%, var(--cor-primaria-escura) 45%, #2C0813 100%);
+}
+
+.lp-capa__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lp-capa__arcos {
+  width: 100%;
+  height: 100%;
+}
+
+.lp-capa__arcos circle {
+  fill: none;
+  stroke: var(--cor-destaque);
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+}
+
+.lp-capa__arcos circle:nth-child(2) {
+  stroke-opacity: 0.09;
+  stroke-dasharray: 2 10;
+}
+
+.lp-capa__arcos circle:nth-child(4) {
+  stroke-opacity: 0.06;
+}
+
+.lp-capa__conteudo {
+  width: 100%;
+  max-width: 920px;
+  animation: lp-entrar 0.9s ease both;
+}
+
+@keyframes lp-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lp-selo {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 7px 16px;
+  border: 1px solid rgba(212, 181, 106, 0.45);
+  border-radius: 999px;
+  color: var(--cor-destaque);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lp-selo--escuro {
+  border-color: rgba(140, 109, 37, 0.35);
+  color: var(--cor-destaque-texto);
+}
+
+.lp-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.7rem, min(8.4vw, 10.5vh), 6.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--branco);
+}
+
+.lp-titulo__linha {
+  display: block;
+}
+
+.lp-titulo em {
+  font-style: normal;
+  color: var(--cor-destaque);
+}
+
+.lp-chamada {
+  margin: clamp(14px, 2.2vh, 22px) auto 0;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lp-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(20px, 3.4vh, 34px) 0 0;
+  padding: 14px 26px;
+  border-radius: var(--raio-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 500;
+  color: var(--branco);
+}
+
+.lp-data strong {
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.lp-data svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Contagem regressiva ---------- */
+.lp-contagem {
+  margin: clamp(24px, 4.4vh, 46px) auto 0;
+}
+
+.lp-contagem__titulo {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lp-contagem__grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 720px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(212, 181, 106, 0.3);
+  border-bottom: 1px solid rgba(212, 181, 106, 0.3);
+}
+
+.lp-contagem__grade[hidden] {
+  display: none;
+}
+
+.lp-contagem__bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 8px 20px;
+}
+
+.lp-contagem__bloco + .lp-contagem__bloco {
+  border-left: 1px solid rgba(212, 181, 106, 0.22);
+}
+
+.lp-contagem__numero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 7vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--branco);
+}
+
+.lp-contagem__bloco:first-child .lp-contagem__numero {
+  color: var(--cor-destaque);
+}
+
+.lp-contagem__rotulo {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.lp-contagem__agora {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Botões da capa ---------- */
+.lp-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(24px, 4.2vh, 44px);
+}
+
+.lp-botao {
+  min-height: 52px;
+  justify-content: center;
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+
+.lp .btn--destaque {
+  color: var(--cor-primaria-escura);
+}
+
+.lp .btn--destaque:hover {
+  color: var(--cor-primaria-escura);
+  background-color: #E2C784;
+}
+
+.lp-botao--whatsapp {
+  background: #25D366;
+  color: #08331A;
+}
+
+.lp-botao--whatsapp:hover {
+  background: #2EE070;
+}
+
+.lp-botao--whatsapp[hidden] {
+  display: none;
+}
+
+.lp-botao svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Cadastro (newsletter) ---------- */
+.lp-novidades {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  padding: clamp(64px, 9vw, 110px) clamp(20px, 6vw, 80px);
+  background: var(--cinza-50);
+  color: var(--texto);
+}
+
+.lp-novidades__texto {
+  max-width: 520px;
+  justify-self: end;
+}
+
+.lp-novidades h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cor-primaria);
+}
+
+.lp-novidades p {
+  margin: 0 0 18px;
+  line-height: 1.6;
+  color: var(--cinza-500);
+}
+
+.lp-lista {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lp-lista li {
+  position: relative;
+  padding-left: 32px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.lp-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cor-primaria)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D4B56A' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+
+.lp-novidades__nota {
+  font-size: 0.85rem;
+}
+
+.lp-form {
+  width: 100%;
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  padding: clamp(26px, 4vw, 40px);
+  box-shadow: var(--sombra-md);
+  border-top: 4px solid var(--cor-destaque);
+}
+
+/* ---------- Rodapé ---------- */
+.lp-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 26px clamp(20px, 5vw, 56px);
+  background: #2C0813;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.lp-rodape p {
+  margin: 0;
+}
+
+.lp-rodape a,
+.lp-rodape .footer__link-botao {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lp-rodape a:hover,
+.lp-rodape .footer__link-botao:hover {
+  color: var(--cor-destaque);
+}
+
+/* ---------- Página de texto (Política de Privacidade) ---------- */
+.lp--texto {
+  background: var(--cinza-50);
+}
+
+.lp-topo--fixo {
+  position: static;
+  background: var(--cor-primaria-escura);
+}
+
+.lp-politica {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 72px) 22px clamp(56px, 8vw, 88px);
+  color: var(--texto);
+}
+
+.lp-politica h1 {
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.lp-politica h2 {
+  margin: 36px 0 10px;
+  font-size: 1.25rem;
+  scroll-margin-top: 24px;
+}
+
+.lp-politica p,
+.lp-politica li {
+  line-height: 1.7;
+  color: #4A3D40;
+}
+
+.lp-politica ul {
+  margin: 8px 0 12px 22px;
+}
+
+.lp-politica a,
+.lp-politica .footer__link-botao {
+  color: var(--cor-primaria-500);
+  font-weight: 600;
+}
+
+.lp-politica__intro {
+  font-size: 1.08rem;
+}
+
+.lp-politica__data {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--cinza-500);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+  .lp-novidades {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-novidades__texto {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .lp-topo {
+    padding: 16px 18px;
+  }
+
+  .lp-topo__insta span {
+    display: none;
+  }
+
+  .lp-capa {
+    padding: 100px 18px 60px;
+  }
+
+  .lp-data {
+    padding: 12px 18px;
+  }
+
+  .lp-contagem__bloco {
+    padding: 16px 2px 14px;
+  }
+
+  .lp-contagem__rotulo {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lp-acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lp-rodape {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-capa__conteudo {
+    animation: none;
+  }
+}

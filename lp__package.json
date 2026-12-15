@@ -1,0 +1,17 @@
+{
+  "name": "lp-expo-dental-brasil-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de pré-lançamento da Expo-Dental Brasil 2027 (contagem regressiva, WhatsApp e cadastro de novidades enviado ao Gothamzz).",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "pg": "^8.23.1"
+  }
+}

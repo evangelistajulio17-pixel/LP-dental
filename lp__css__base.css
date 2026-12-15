@@ -1,0 +1,376 @@
+/* Base copiada de css/style.css do site Expo-Dental (só o que a LP usa) */
+[hidden] { display: none !important; }
+
+/* ============================================================
+   TOKENS DE DESIGN (VARIÁVEIS)
+   Tudo que define a identidade visual mora aqui. Trocar a cara
+   do site inteiro deveria ser possível mexendo só nesse bloco.
+============================================================ */
+:root {
+  /* PALETA EXPO-DENTAL (opção B aprovada): bordô profundo + champanhe.
+     O site inteiro segue estas variáveis. */
+
+  /* COR PRIMÁRIA (bordô) - do tom principal (topo, rodapé, títulos) ao
+     mais claro (fundos suaves) */
+  --cor-primaria: #5A1428;
+  --cor-primaria-escura: #3E0C1B;
+  --cor-primaria-700: #7A2038;
+  --cor-primaria-500: #9B3150;
+  --cor-primaria-100: #F3E6EA;
+
+  /* COR DE DESTAQUE (champanhe) - ação: botão "Inscreva-se", sobrescritos,
+     sublinhados. Texto em cima dela usa a cor primária (contraste). */
+  --cor-destaque: #D4B56A;
+  --cor-destaque-escura: #B0913F;
+  /* Dourado mais fechado só para TEXTO pequeno em fundo claro (legível) */
+  --cor-destaque-texto: #8C6D25;
+
+  /* Neutros (levemente quentes, combinando com o bordô) */
+  --cinza-50: #F7F4F3;
+  --cinza-200: #E9E2E1;
+  --cinza-500: #74696B;
+  --texto: #2A1E21;
+  --branco: #FFFFFF;
+
+  /* Tipografia */
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  /* Escala de forma e sombra */
+  --raio-sm: 8px;
+  --raio-md: 14px;
+  --raio-lg: 28px;
+  --sombra-sm: 0 2px 10px rgba(62, 12, 27, 0.08);
+  --sombra-md: 0 16px 40px rgba(62, 12, 27, 0.16);
+  --transicao: 0.25s ease;
+
+  --largura-conteudo: 1160px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cinza-50);
+  color: var(--texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--cor-primaria);
+  line-height: 1.2;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 15px 30px;
+  border-radius: var(--raio-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transicao), background-color var(--transicao), box-shadow var(--transicao);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--destaque {
+  background-color: var(--cor-destaque);
+  color: var(--branco);
+  box-shadow: var(--sombra-sm);
+}
+
+.btn--destaque:hover {
+  background-color: var(--cor-destaque-escura);
+  box-shadow: var(--sombra-md);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--branco);
+}
+
+.btn--outline:hover {
+  border-color: var(--branco);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+.btn--contorno {
+  background-color: transparent;
+  border-color: var(--cor-primaria-500);
+  color: var(--cor-primaria-500);
+}
+
+.btn--contorno:hover {
+  background-color: var(--cor-primaria-100);
+}
+
+
+/* ============================================================
+   CAMPOS DE FORMULÁRIO
+============================================================ */
+
+form label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--texto);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 2px solid var(--cinza-200);
+  border-radius: var(--raio-sm);
+  font-size: 1rem;
+  font-family: var(--font-body);
+  transition: border-color var(--transicao);
+}
+
+form input:focus-visible {
+  outline: 3px solid var(--cor-primaria-500);
+  outline-offset: 1px;
+  border-color: var(--cor-primaria-500);
+}
+
+.checkbox-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-top: 16px;
+  color: var(--cinza-500);
+}
+
+.checkbox-linha input {
+  margin-top: 4px;
+}
+
+form button[type="submit"] {
+  margin-top: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form__status {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--raio-sm);
+  font-size: 0.85rem;
+  display: none;
+}
+
+.form__status--sucesso {
+  display: block;
+  background-color: #E5F6ED;
+  color: #1E7A46;
+}
+
+.form__status--erro {
+  display: block;
+  background-color: #FDEBEB;
+  color: #B3261E;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* Checkbox de consentimento: o original usava display:flex, o que separava
+   "Concordo com a", o link e "e autorizo..." em colunas soltas. Agora a frase
+   corre normalmente e o checkbox fica alinhado à esquerda (recuo pendurado). */
+.checkbox-linha {
+  display: block;
+  position: relative;
+  padding-left: 28px;
+  line-height: 1.5;
+}
+
+.checkbox-linha input {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  margin: 0;
+}
+
+.checkbox-linha a {
+  color: var(--cor-primaria-500);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+
+/* Só depois da 1ª tentativa de envio (o JS marca o formulário) */
+.form--validado input:invalid,
+.form--validado select:invalid,
+.form--validado textarea:invalid {
+  border-color: #D14343;
+}
+
+.logo-texto {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  line-height: 1.2; /* o link da logo usa line-height: 0 (por causa da imagem) */
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.6vw, 1.6rem);
+  letter-spacing: -0.01em;
+  color: var(--branco);
+  white-space: nowrap;
+  transition: color var(--transicao);
+}
+
+.logo-texto strong {
+  font-weight: 800;
+}
+
+.logo-texto__ano {
+  line-height: 1.4;
+  font-size: 0.62em;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cor-destaque);
+  color: var(--cor-primaria);
+  align-self: center;
+}
+
+.footer__link-botao {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+/* ---------- Aviso de cookies (LGPD) ---------- */
+.aviso-cookies {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 300;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: var(--raio-md);
+  background: var(--branco);
+  box-shadow: 0 12px 40px rgba(62, 12, 27, 0.3);
+  border-top: 4px solid var(--cor-destaque);
+}
+
+.aviso-cookies__texto {
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+.aviso-cookies__texto a {
+  color: var(--cor-primaria);
+  font-weight: 700;
+}
+
+.aviso-cookies__acoes {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+
+.aviso-cookies .btn {
+  padding: 10px 18px;
+}
+
+@media (max-width: 640px) {
+  .aviso-cookies {
+    flex-direction: column;
+    align-items: stretch;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .aviso-cookies__acoes .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ---------- Botão flutuante de WhatsApp ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transicao);
+}
+
+.whatsapp-flutuante:hover,
+.whatsapp-flutuante:focus-visible {
+  transform: scale(1.08);
+}
+
+.whatsapp-flutuante svg {
+  width: 32px;
+  height: 32px;
+}
