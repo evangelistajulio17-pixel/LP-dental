@@ -593,6 +593,140 @@
   border-top: 4px solid var(--cor-destaque);
 }
 
+/* ---------- Contato comercial + mapa ---------- */
+.lp-contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: stretch;
+  padding: clamp(56px, 8vw, 96px) clamp(20px, 6vw, 80px);
+  background: var(--branco);
+  color: var(--texto);
+}
+
+.lp-contato__info {
+  max-width: 560px;
+  justify-self: end;
+}
+
+.lp-contato h2 {
+  margin: 0 0 14px;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cor-primaria);
+}
+
+.lp-contato__info > p:not(.lp-selo) {
+  margin: 0 0 24px;
+  line-height: 1.6;
+  color: var(--cinza-500);
+}
+
+.lp-contato__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lp-contato__lista li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--raio-md);
+  background: var(--cinza-50);
+  border: 1px solid var(--cinza-200);
+}
+
+.lp-contato__lista li[hidden] {
+  display: none;
+}
+
+.lp-contato__lista strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cinza-500);
+}
+
+.lp-contato__lista a,
+.lp-contato__lista address {
+  font-style: normal;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lp-contato__lista a:hover {
+  text-decoration: underline;
+}
+
+.lp-contato__icone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--cor-primaria);
+  color: var(--cor-destaque);
+}
+
+.lp-contato__icone--whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+}
+
+.lp-contato__icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lp-contato__mapa {
+  position: relative;
+  min-height: 380px;
+  border-radius: var(--raio-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra-md);
+  border: 4px solid var(--branco);
+  outline: 1px solid var(--cinza-200);
+}
+
+.lp-contato__mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lp-contato__rota {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: var(--branco);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra-md);
+}
+
+.lp-contato__rota:hover {
+  background: var(--cor-primaria-700);
+}
+
 /* ---------- Rodapé ---------- */
 .lp-rodape {
   display: flex;
@@ -609,30 +743,13 @@
   margin: 0;
 }
 
-.lp-rodape__nexus {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 18px;
-  padding-bottom: 16px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.lp-rodape__titulo {
-  font-weight: 700;
-  color: var(--cor-destaque);
-}
-
-.lp-rodape address {
-  font-style: normal;
+.lp-rodape {
+  align-items: center;
 }
 
 .lp-rodape__redes {
   display: flex;
   gap: 8px;
-  margin-left: auto;
 }
 
 .lp-rodape a,
@@ -703,6 +820,18 @@
 
 /* ---------- Celular ---------- */
 @media (max-width: 860px) {
+  .lp-contato {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-contato__info {
+    justify-self: start;
+  }
+
+  .lp-contato__mapa {
+    min-height: 320px;
+  }
+
   .lp-redes {
     grid-template-columns: 1fr;
   }
@@ -756,11 +885,6 @@
     flex-direction: column;
     text-align: center;
     padding-bottom: 96px; /* espaço para o botão flutuante do WhatsApp */
-  }
-
-  .lp-rodape__nexus {
-    flex-direction: column;
-    align-items: center;
   }
 
   .lp-rodape__redes {

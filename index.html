@@ -173,20 +173,45 @@
         <div class="form__status" role="status" aria-live="polite"></div>
       </form>
     </section>
+    <!-- ===== CONTATO COMERCIAL + MAPA (contatos em js/config.js) ===== -->
+    <section class="lp-contato" id="contato" aria-labelledby="lp-contato-titulo">
+      <div class="lp-contato__info">
+        <p class="lp-selo lp-selo--escuro">Atendimento comercial</p>
+        <h2 id="lp-contato-titulo">Quer expor ou patrocinar? Fale com o nosso comercial</h2>
+        <p>Reserve o seu espaço na Expo-Dental Brasil 2027 ou tire suas dúvidas com a equipe da Nexus.</p>
+        <ul class="lp-contato__lista">
+          <li data-whatsapp-item hidden>
+            <span class="lp-contato__icone lp-contato__icone--whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+            <div><strong>WhatsApp comercial</strong><a href="#" data-whatsapp data-whatsapp-numero></a></div>
+          </li>
+          <li>
+            <span class="lp-contato__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2Z"/></svg></span>
+            <div><strong>Telefone</strong><a href="tel:+553135683370">(31) 3568-3370</a></div>
+          </li>
+          <li data-email-comercial hidden>
+            <span class="lp-contato__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l8 5 8-5V6H4Zm16 2.9-7.5 4.7a1 1 0 0 1-1 0L4 8.9V18h16V8.9Z"/></svg></span>
+            <div><strong>E-mail</strong><a href="#"></a></div>
+          </li>
+          <li>
+            <span class="lp-contato__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 2a5 5 0 0 0-5 5c0 3.2 3.4 8 5 10 1.6-2 5-6.8 5-10a5 5 0 0 0-5-5Zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg></span>
+            <div><strong>Escritório Nexus</strong><address>Rua dos Guajajaras, 755 - Centro<br>Belo Horizonte/MG</address></div>
+          </li>
+        </ul>
+      </div>
+      <div class="lp-contato__mapa">
+        <iframe src="https://www.google.com/maps?q=Rua+dos+Guajajaras,+755+-+Centro,+Belo+Horizonte+-+MG&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: escritório da Nexus, Rua dos Guajajaras, 755, Belo Horizonte"></iframe>
+        <a class="lp-contato__rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+dos+Guajajaras,+755+-+Centro,+Belo+Horizonte+-+MG" target="_blank" rel="noopener">Como chegar ao escritório</a>
+      </div>
+    </section>
   </main>
 
   <footer class="lp-rodape">
-    <div class="lp-rodape__nexus">
-      <p class="lp-rodape__titulo">Atendimento comercial · Nexus</p>
-      <address>Rua dos Guajajaras, 755 - Centro, Belo Horizonte/MG</address>
-      <p><a href="tel:+553135683370">(31) 3568-3370</a></p>
-      <nav class="lp-rodape__redes" data-redes-icones aria-label="Redes sociais"></nav>
-    </div>
     <p>&copy; 2026 Nexus · Expo-Dental Brasil 2027</p>
     <p>
       <a href="politica-de-privacidade.html">Política de Privacidade</a>
       · <button type="button" class="footer__link-botao" data-abrir-cookies>Preferências de cookies</button>
     </p>
+    <nav class="lp-rodape__redes" data-redes-icones aria-label="Redes sociais"></nav>
   </footer>
 
   <script src="js/lp.js" defer></script>
