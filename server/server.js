@@ -16,6 +16,20 @@
      para os cadastros chegarem ao Gothamzz)
    - DATABASE_URL, DATABASE_SCHEMA, DATABASE_CA_CERT, ENCRYPTION_KEY
      (opcionais, só para guardar uma cópia no Supabase)
+   - SEGREDO_ORIGEM  (recomendada) chave que só a Cloudflare conhece; com ela,
+     o servidor só atende quem passou pela Cloudflare (ver "TRÊS CAMADAS")
+
+   TRÊS CAMADAS DE SEGURANÇA
+   1) Borda (Cloudflare): HTTPS obrigatório (TLS 1.2+), firewall (WAF),
+      bloqueio de robôs e limite de envios por IP, antes de chegar aqui.
+   2) Ligação Cloudflare → servidor: com SEGREDO_ORIGEM, toda requisição
+      precisa trazer o cabeçalho secreto que a Cloudflare acrescenta.
+      Quem tenta acessar o servidor direto (sem a Cloudflare) recebe 403.
+   3) Aplicação e dados: cabeçalhos de segurança, envio aceito só do próprio
+      site, validação e limpeza de cada campo, campo-isca e tempo mínimo
+      contra robôs, limite por IP, assinatura HMAC-SHA256 no envio ao
+      Gothamzz e, com banco, nome/e-mail/telefone cifrados em AES-256-GCM.
+      Nenhum dado pessoal é escrito nos logs.
 ============================================================ */
 
 const path = require("path");
@@ -26,6 +40,44 @@ const { enviarLeadParaGothamzz, criarRotaSincronizacao, paraIso, registrarEstado
 const PORTA = process.env.PORT || 3000;
 const app = express();
 app.set("trust proxy", 1);
+
+/* ============================================================
+   CAMADA 2: só atende quem veio pela Cloudflare (SEGREDO_ORIGEM)
+   Na Cloudflare: Rules → Transform Rules → Modify Request Header →
+   "Set static" x-origem-expodental = (o mesmo valor de SEGREDO_ORIGEM).
+============================================================ */
+const SEGREDO_ORIGEM = String(process.env.SEGREDO_ORIGEM || "").trim();
+if (SEGREDO_ORIGEM && SEGREDO_ORIGEM.length < 32) {
+  console.error("[ERRO] SEGREDO_ORIGEM precisa ter pelo menos 32 caracteres (use 64 hex, como a ENCRYPTION_KEY).");
+  process.exit(1);
+}
+
+function iguaisEmTempoConstante(a, b) {
+  const x = crypto.createHash("sha256").update(String(a)).digest();
+  const y = crypto.createHash("sha256").update(String(b)).digest();
+  return crypto.timingSafeEqual(x, y);
+}
+
+if (SEGREDO_ORIGEM) {
+  console.log("[lp] Camada 2 ligada: só são atendidas requisições que passaram pela Cloudflare.");
+  app.use((requisicao, resposta, proximo) => {
+    if (!iguaisEmTempoConstante(requisicao.get("x-origem-expodental") || "", SEGREDO_ORIGEM)) {
+      return resposta.status(403).type("text/plain").send("Acesso negado.");
+    }
+    proximo();
+  });
+} else {
+  console.warn("[lp] AVISO: sem SEGREDO_ORIGEM, o servidor também atende acessos que não passam pela Cloudflare.");
+}
+
+/** IP real do visitante: atrás da Cloudflare (confirmada pelo segredo) vem no CF-Connecting-IP. */
+function ipDoVisitante(requisicao) {
+  if (SEGREDO_ORIGEM) {
+    const ip = String(requisicao.get("cf-connecting-ip") || "").trim();
+    if (ip) return ip;
+  }
+  return requisicao.ip;
+}
 
 /* ============================================================
    BANCO (opcional): só liga com DATABASE_URL
@@ -48,10 +100,17 @@ app.use((requisicao, resposta, proximo) => {
   resposta.setHeader("X-Content-Type-Options", "nosniff");
   resposta.setHeader("X-Frame-Options", "DENY");
   resposta.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  resposta.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  // Sem includeSubDomains: webmail.expodental.com.br e afins são da Locaweb e não
+  // podem ser forçados a HTTPS por este site
+  resposta.setHeader("Strict-Transport-Security", "max-age=31536000");
   resposta.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
   resposta.setHeader("Cross-Origin-Opener-Policy", "same-origin");
-  resposta.setHeader("Content-Security-Policy", "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'");
+  resposta.setHeader(
+    "Content-Security-Policy",
+    "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; " +
+      "frame-src 'self' https://www.google.com https://maps.google.com; upgrade-insecure-requests"
+  );
+  resposta.setHeader("X-Permitted-Cross-Domain-Policies", "none");
   if (requisicao.path.startsWith("/api/")) resposta.setHeader("Cache-Control", "no-store");
   proximo();
 });
@@ -66,7 +125,7 @@ const MAXIMO_POR_JANELA = 10;
 const registroDeRequisicoes = new Map();
 
 function limitarRequisicoes(requisicao, resposta, proximo) {
-  const ip = requisicao.ip;
+  const ip = ipDoVisitante(requisicao);
   const agora = Date.now();
   const historico = (registroDeRequisicoes.get(ip) || []).filter((t) => agora - t < JANELA_MS);
   if (historico.length >= MAXIMO_POR_JANELA) {
@@ -119,8 +178,39 @@ function limparTexto(texto, maximo = 200) {
   return texto.replace(/<[^>]*>/g, "").trim().slice(0, maximo);
 }
 
+/* ============================================================
+   CAMADA 3: o envio só é aceito se vier do próprio site
+   (bloqueia formulários falsos em outros sites e robôs simples)
+============================================================ */
+function veioDoProprioSite(requisicao) {
+  const origem = requisicao.get("origin");
+  const host = requisicao.get("host");
+  if (!origem) {
+    // Navegadores modernos sempre mandam Origin em POST; sem ele, aceita só se o
+    // navegador disser que é do mesmo site
+    return requisicao.get("sec-fetch-site") === "same-origin";
+  }
+  try {
+    return new URL(origem).host === host;
+  } catch {
+    return false;
+  }
+}
+
+const TEMPO_MINIMO_MS = 2500; // ninguém preenche nome, e-mail e WhatsApp em menos de 2,5 s
+
 app.post("/api/newsletter", limitarRequisicoes, async (requisicao, resposta) => {
+  if (!requisicao.is("application/json")) {
+    return resposta.status(415).json({ erro: "Formato não aceito." });
+  }
+  if (!veioDoProprioSite(requisicao)) {
+    return resposta.status(403).json({ erro: "Envio não autorizado." });
+  }
   const corpo = requisicao.body || {};
+  const tempoNaPagina = Number(corpo.tempo_na_pagina);
+  if (Number.isFinite(tempoNaPagina) && tempoNaPagina < TEMPO_MINIMO_MS) {
+    return resposta.status(200).json({ ok: true }); // rápido demais = robô: finge sucesso, não envia
+  }
   const nome = limparTexto(corpo.nome);
   const telefone = limparTexto(corpo.telefone, 40);
   const { email, consentimento, site } = corpo;

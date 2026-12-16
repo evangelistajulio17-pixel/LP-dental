@@ -116,8 +116,8 @@ async function enviarLeadParaGothamzz(lead) {
       if (resposta.ok) return;
       // 4xx (fora 408/429) = recusado de vez (assinatura, dados): não adianta repetir
       if (resposta.status < 500 && resposta.status !== 408 && resposta.status !== 429) {
-        const texto = await resposta.text().catch(() => "");
-        console.error(`[gothamzz] Cadastro ${lead.id_externo} recusado (${resposta.status}): ${texto.slice(0, 300)}`);
+        // Só o código e o id: a resposta pode repetir dados pessoais, que não vão para o log
+        console.error(`[gothamzz] Cadastro ${lead.id_externo} recusado pelo Gothamzz (${resposta.status}).`);
         return;
       }
       console.error(`[gothamzz] Tentativa ${tentativa + 1} falhou (${resposta.status}) para ${lead.id_externo}`);
@@ -125,7 +125,10 @@ async function enviarLeadParaGothamzz(lead) {
       console.error(`[gothamzz] Tentativa ${tentativa + 1} falhou para ${lead.id_externo}: ${erro.message}`);
     }
   }
-  console.error(`[gothamzz] Cadastro ${lead.id_externo} não foi entregue; a sincronização vai buscá-lo depois.`);
+  console.error(
+    `[gothamzz] Cadastro ${lead.id_externo} não foi entregue depois de 3 tentativas. ` +
+      "Com o banco (DATABASE_URL) ligado, a sincronização do Gothamzz busca de novo; sem banco, ele se perde."
+  );
 }
 
 /* ---------------------------------------------------------------

@@ -4,6 +4,7 @@
    de novidades (enviado ao servidor, que repassa ao Gothamzz).
 ============================================================ */
 const CONFIG = window.EXPO || {};
+const PAGINA_ABERTA_EM = Date.now(); // tempo mínimo de preenchimento (contra robôs)
 const TIMEOUT_REQUISICAO_MS = 10000;
 
 async function fetchComTimeout(url, opcoes = {}, timeoutMs = TIMEOUT_REQUISICAO_MS) {
@@ -331,6 +332,7 @@ document.querySelectorAll("form[data-form='newsletter']").forEach((form) => {
 
     const dados = Object.fromEntries(new FormData(form));
     dados.consentimento = !!form.querySelector("[name='consentimento']")?.checked;
+    dados.tempo_na_pagina = Date.now() - PAGINA_ABERTA_EM;
 
     if (dados.site) {
       // Campo-isca preenchido = robô: finge sucesso, não envia nada

@@ -20,9 +20,17 @@ Página única com a contagem regressiva para 25 a 27 de novembro de 2027, um bo
 
 Opcional: para guardar também uma cópia no Supabase, crie `DATABASE_URL`, `DATABASE_SCHEMA`, `DATABASE_CA_CERT` e `ENCRYPTION_KEY`. Com isso, o Gothamzz também consegue buscar de novo, pela rota `/api/integracao/leads`, algum cadastro que não tenha chegado na hora.
 
-## Segurança
+## Segurança: três camadas
 
-Cabeçalhos HSTS, CSP, Permissions-Policy, COOP, nosniff e X-Frame-Options; corpo de no máximo 10 KB; limite de 10 envios por minuto por IP; campo-isca contra robôs; o GTM só carrega com o aceite dos cookies. A cada `git push`, o GitHub roda `npm audit` e o gitleaks (`.github/workflows/seguranca.yml`), e o Dependabot avisa quando algum pacote tiver atualização de segurança.
+1. **Borda (Cloudflare):** SSL Full (strict), HTTPS obrigatório, TLS 1.2 ou mais novo, bloqueio de robôs (Bot Fight Mode) e limite de envios do formulário por IP (WAF). Isso tudo é configurado no painel da Cloudflare.
+2. **Ligação Cloudflare → servidor:** com `SEGREDO_ORIGEM`, a Cloudflare acrescenta o cabeçalho secreto `x-origem-expodental` em toda requisição. O servidor recusa (403) quem chega sem ele, ou seja, quem tenta pular a Cloudflare usando o endereço `.up.railway.app`.
+3. **Aplicação e dados:**
+   - **Proteção do navegador:** cabeçalhos HSTS, CSP, Permissions-Policy, COOP, nosniff e X-Frame-Options.
+   - **Filtro dos envios:** só aceita envio vindo do próprio site (Origin) em JSON, com corpo de no máximo 10 KB. Cada campo é validado e limpo.
+   - **Contra robôs:** campo-isca, tempo mínimo de 2,5 s na página e limite de 10 envios por minuto por IP (o IP real vem pela Cloudflare).
+   - **Dados:** o envio ao Gothamzz vai por HTTPS e é assinado com HMAC-SHA256. Com banco ligado, nome, e-mail e telefone ficam cifrados em AES-256-GCM, com chave de 256 bits. Nenhum dado pessoal vai para os logs.
+
+A cada `git push`, o GitHub roda `npm audit` e o gitleaks (`.github/workflows/seguranca.yml`). O Dependabot avisa quando algum pacote tiver atualização de segurança.
 
 ## Testar no computador
 
