@@ -143,10 +143,11 @@
   animation: lp-entrar 0.9s ease both;
 }
 
+/* Só desliza (sem começar invisível): o título aparece já no primeiro quadro,
+   o que conta para o "Largest Contentful Paint" do Google */
 @keyframes lp-entrar {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -732,6 +733,14 @@
   border-radius: var(--raio-md);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lp-contato__mapa-espera {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(212, 181, 106, 0.25) 0 10px, transparent 11px),
+    linear-gradient(135deg, #3E0C1B, #2C0813);
 }
 
 .lp-contato__mapa iframe {

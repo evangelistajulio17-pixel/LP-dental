@@ -287,6 +287,40 @@ function rotuloDaRede(url) {
 })();
 
 /* ============================================================
+   MAPA: o Google Maps é pesado; só carrega quando o rodapé
+   chega perto da tela (deixa a abertura da página bem mais rápida)
+============================================================ */
+(function carregarMapaQuandoVisivel() {
+  const esperas = document.querySelectorAll("[data-mapa]");
+  if (!esperas.length) return;
+
+  function trocar(espera) {
+    const iframe = document.createElement("iframe");
+    iframe.src = espera.dataset.mapa;
+    iframe.title = espera.dataset.mapaTitulo || "Mapa";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    espera.replaceWith(iframe);
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    window.addEventListener("load", () => esperas.forEach(trocar), { once: true });
+    return;
+  }
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        observador.unobserve(entrada.target);
+        trocar(entrada.target);
+      });
+    },
+    { rootMargin: "300px 0px" }
+  );
+  esperas.forEach((e) => observador.observe(e));
+})();
+
+/* ============================================================
    CADASTRO DE NOVIDADES → /api/newsletter → Gothamzz
 ============================================================ */
 function mostrarStatus(elemento, mensagem, tipo) {

@@ -147,9 +147,12 @@ setInterval(() => {
    ARQUIVOS PÚBLICOS: só estas pastas e páginas são servidas
 ============================================================ */
 const raiz = path.resolve(__dirname, "..");
-app.use("/assets", express.static(path.join(raiz, "assets")));
-app.use("/css", express.static(path.join(raiz, "css")));
-app.use("/js", express.static(path.join(raiz, "js")));
+// Arquivos estáticos ficam guardados no navegador e na Cloudflare por 7 dias.
+// O HTML usa "?v=AAAAMMDD" nos links: ao mudar a data, todos baixam a versão nova.
+const CACHE_ESTATICO = { maxAge: "7d", etag: true, lastModified: true };
+app.use("/assets", express.static(path.join(raiz, "assets"), { ...CACHE_ESTATICO, maxAge: "30d" }));
+app.use("/css", express.static(path.join(raiz, "css"), CACHE_ESTATICO));
+app.use("/js", express.static(path.join(raiz, "js"), CACHE_ESTATICO));
 app.get(["/", "/index.html"], (requisicao, resposta) => resposta.sendFile(path.join(raiz, "index.html")));
 app.get(["/politica-de-privacidade", "/politica-de-privacidade.html"], (requisicao, resposta) =>
   resposta.sendFile(path.join(raiz, "politica-de-privacidade.html"))
