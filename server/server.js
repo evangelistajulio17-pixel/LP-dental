@@ -153,10 +153,55 @@ const CACHE_ESTATICO = { maxAge: "7d", etag: true, lastModified: true };
 app.use("/assets", express.static(path.join(raiz, "assets"), { ...CACHE_ESTATICO, maxAge: "30d" }));
 app.use("/css", express.static(path.join(raiz, "css"), CACHE_ESTATICO));
 app.use("/js", express.static(path.join(raiz, "js"), CACHE_ESTATICO));
-app.get(["/", "/index.html"], (requisicao, resposta) => resposta.sendFile(path.join(raiz, "index.html")));
-app.get(["/politica-de-privacidade", "/politica-de-privacidade.html"], (requisicao, resposta) =>
-  resposta.sendFile(path.join(raiz, "politica-de-privacidade.html"))
-);
+/* ============================================================
+   PÁGINAS COM O CSS EMBUTIDO
+   Na subida, o servidor junta css/base.css + css/lp.css, enxuga e coloca
+   dentro do <head> de cada página. Assim o navegador não precisa esperar
+   outro arquivo para desenhar a tela (melhora a nota do PageSpeed).
+   Os arquivos .css continuam no repositório para editar normalmente.
+============================================================ */
+const fs = require("fs");
+
+function enxugarCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};,>])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .trim();
+}
+
+function montarPagina(arquivo) {
+  const css = enxugarCss(
+    fs.readFileSync(path.join(raiz, "css", "base.css"), "utf8") + fs.readFileSync(path.join(raiz, "css", "lp.css"), "utf8")
+  ).replace(/\.\.\/assets\//g, "/assets/"); // caminho da fonte, agora a partir da raiz
+  let html = fs.readFileSync(path.join(raiz, arquivo), "utf8");
+  html = html.replace(/\s*<link rel="stylesheet" href="css\/base\.css[^"]*" \/>/, "");
+  html = html.replace(/<link rel="stylesheet" href="css\/lp\.css[^"]*" \/>/, () => `<style>${css}</style>`);
+  return html;
+}
+
+const PAGINAS = {
+  inicio: montarPagina("index.html"),
+  politica: montarPagina("politica-de-privacidade.html"),
+};
+
+function enviarPagina(nome) {
+  return (requisicao, resposta) => {
+    // HTML sempre conferido de novo (as mudanças aparecem na hora); arquivos estáticos ficam em cache
+    resposta.setHeader("Cache-Control", "no-cache");
+    resposta.type("html").send(PAGINAS[nome]);
+  };
+}
+
+app.get(["/", "/index.html"], enviarPagina("inicio"));
+app.get(["/politica-de-privacidade", "/politica-de-privacidade.html"], enviarPagina("politica"));
+
+// Resumo da página para assistentes de IA e buscadores (padrão llms.txt)
+app.get("/llms.txt", (requisicao, resposta) => {
+  resposta.setHeader("Cache-Control", "public, max-age=86400");
+  resposta.type("text/plain; charset=utf-8").sendFile(path.join(raiz, "llms.txt"));
+});
 app.get("/robots.txt", (requisicao, resposta) => {
   const dominio = "https://" + (requisicao.get("host") || "expodental.com.br");
   resposta.type("text/plain").send(`User-agent: *\nAllow: /\nSitemap: ${dominio}/sitemap.xml\n`);
